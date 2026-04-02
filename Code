@@ -1,0 +1,43 @@
+clc;
+clear;
+close all;
+ 
+% Define numerator and denominator of transfer function
+num = [1];
+den = [1 2 3];
+ 
+% Create transfer function object
+sys = tf(num, den);
+ 
+% Step Response
+figure;
+step(sys);
+title('Step Response');
+ 
+% Impulse Response
+figure;
+impulse(sys);
+title('Impulse Response');
+ 
+% Bode Plot
+figure;
+bode(sys);
+title('Bode Plot');
+ 
+% Nyquist Plot
+figure;
+nyquist(sys);
+title('Nyquist Plot');
+ 
+% Pole-Zero Map
+figure;
+pzmap(sys);
+title('Pole-Zero Map');
+ 
+% Closed Loop System (unity feedback)
+cl_sys = feedback(sys, 1);
+ 
+% Closed Loop Step Response
+figure;
+step(cl_sys);
+title('Closed Loop Step Response');
